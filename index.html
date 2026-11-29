@@ -135,9 +135,11 @@ function qty(n,v){const p=P.find(x=>x.sku==cart[n].sku);cart[n].q=Math.min(p.sto
 function openCart(){drawCart();dCart.showModal()}$("#cp").addEventListener("input",()=>$("#tot").textContent=tk(total()));
 function placeOrder(e){e.preventDefault();if(!cart.length){toast("Cart is empty");return false}
 const id="ARH-"+Date.now().toString().slice(-6);toast("Order "+id+" placed. We will call to confirm.");cart=[];save();dCart.close();e.target.reset();return false}
-function waOrder(){const l=cart.map(i=>{const p=P.find(x=>x.sku==i.sku);return `${i.q} x ${p.name} (${p.sku})`}).join("%0A");window.open("https://wa.me/8801XXXXXXXXX?text=Arham.com order:%0A"+l+"%0ATotal: "+total(),"_blank")}
+function waOrder(){const l=cart.map(i=>{const p=P.find(x=>x.sku==i.sku);return `${i.q} x ${p.name} (${p.sku})`}).join("%0A");window.open("https://wa.me/8801884492902?text=Arham.com order:%0A"+l+"%0ATotal: "+total(),"_blank")}
 function openRFQ(){dRfq.showModal()}function sendRFQ(e){e.preventDefault();dRfq.close();e.target.reset();toast("Quote request sent. We will reply within 1 business day.");return false}
 const sug=$("#sug");$("#q").addEventListener("input",e=>{query=e.target.value;render();const m=query?P.filter(p=>(p.name+p.sku).toLowerCase().includes(query.toLowerCase())).slice(0,5):[];sug.style.display=m.length?"block":"none";sug.innerHTML=m.map(p=>`<div onclick="info('${p.sku}');sug.style.display='none'">${p.name} <small>${p.sku}</small></div>`).join("")});
-$("#sort").onchange=render;$("#offer").onchange=render;$("#wa").href="https://wa.me/8801XXXXXXXXX";
+$("#sort").onchange=render;$("#offer").onchange=render;$("#wa").href="https://wa.me/8801884492902";
 save();render();
 </script></body></html>
+
+(mail-"Email:arifulislam902bd@gmail.com")
